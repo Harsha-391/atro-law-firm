@@ -1,0 +1,20 @@
+[
+  {
+    "id": "demo-1",
+    "name": "Keshav Dhanka",
+    "rating": 4.8,
+    "quote": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies."
+  },
+  {
+    "id": "demo-2",
+    "name": "Meera Iyer",
+    "rating": 5,
+    "quote": "Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus. Pellentesque habitant morbi tristique senectus et netus et malesuada."
+  },
+  {
+    "id": "demo-3",
+    "name": "Arjun Malhotra",
+    "rating": 4.5,
+    "quote": "Proin pharetra nonummy pede. Mauris et orci. Aenean nec lorem. In porttitor. Donec laoreet nonummy augue, suspendisse dui purus."
+  }
+]

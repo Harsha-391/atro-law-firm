@@ -1,0 +1,33 @@
+---
+const cards = [
+  { title: 'FinTech & financial regulation', scope: 'RBI compliance, banking and digital payments.' },
+  { title: 'Cyber law & data protection', scope: 'Cybercrime, digital fraud, privacy and data protection.' },
+];
+---
+
+<section class="bg-ink text-white">
+  <div class="relative mx-auto max-w-[1440px] px-6 py-16 lg:pt-20 lg:pr-[var(--gutter)] lg:pb-[52px] lg:pl-[var(--gutter-lg)]">
+    <span aria-hidden="true" class="absolute top-20 left-[calc(var(--gutter-lg)-32px)] hidden h-[432px] w-1 bg-page lg:block"></span>
+
+    <div class="flex flex-col gap-6 lg:grid lg:grid-cols-[784fr_80fr_400fr] lg:gap-0">
+      <h2 data-reveal="lines" class="font-serif text-h2-xl font-light">Your product moves fast.<br />Regulation still applies.</h2>
+      <p data-reveal="fade" class="text-body-lg lg:col-start-3 lg:mt-2">
+        We help financial and digital businesses understand the rules before a launch — and respond when a regulatory or cyber issue cannot
+        wait.
+      </p>
+    </div>
+
+    <hr class="mt-12 border-page lg:mt-[104px]" />
+
+    <div class="mt-12 grid gap-6 lg:mt-[47px] lg:grid-cols-[608fr_80fr_576fr] lg:items-start lg:gap-0">
+      {
+        cards.map((c, i) => (
+          <article data-reveal="fade" class:list={['rounded-3xl bg-white px-8 py-6 text-ink', i === 1 && 'lg:col-start-3']}>
+            <h3 class="font-serif text-title font-light text-accent">{c.title}</h3>
+            <p class="mt-8 text-body-lg">{c.scope}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

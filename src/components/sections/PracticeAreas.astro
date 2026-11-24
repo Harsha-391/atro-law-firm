@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index);
+const get = (id: string) => all.find((p) => p.id === id)!.data;
+
+// Staggered featured cards: two overlapping stacks, widths as % of the Figma 1280 frame.
+// Vertical padding differs by 1px between cards in Figma (28/24 vs 27/23, including the 4px top border).
+const tight = 'pt-[23px] pb-[23px]';
+const leftStack = [
+  { ...get('fintech-financial-regulatory'), large: true, width: '', pad: 'pt-6 pb-6' },
+  { ...get('corporate-commercial'), large: false, width: 'lg:w-[82.796%]', pad: tight }, // 616 of 744
+];
+const rightStack = [
+  { ...get('cyber-data-protection'), large: true, width: 'lg:w-[79.811%]', pad: tight }, // 506 of 634
+  { ...get('litigation-dispute-resolution'), large: false, width: 'lg:w-full', pad: 'pt-6 pb-6' },
+];
+const featured = [...leftStack, ...rightStack].map((p) => p.index);
+const rest = all.map((p) => p.data).filter((p) => !featured.includes(p.index));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="expertise" class="frame py-16 lg:py-20">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <h2 data-reveal="lines" class="font-serif text-h2 font-light">Ten practices.<br />One standard.</h2>
+    <p data-reveal="fade" class="text-body-lg lg:text-right">Start with the issue in front of you.<br />We’ll help you find the right expertise.</p>
+  </div>
+
+  <div class="mt-12 grid gap-4 lg:mt-[46px] lg:gap-0">
+    {
+      [leftStack, rightStack].map((stack, s) => (
+        <div
+          class:list={[
+            'flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:gap-[30px]',
+            s === 0 ? 'lg:w-[58.125%]' : 'lg:w-[49.531%] lg:items-end lg:justify-self-end',
+          ]}
+        >
+          {stack.map((p) => (
+            <article
+              data-reveal="fade"
+              class:list={[
+                'rounded-3xl border-t-4 border-accent bg-white/60 px-8 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8)]',
+                p.width,
+                p.pad,
+              ]}
+            >
+              <p class="text-micro font-medium tracking-[0.4px] text-accent uppercase">{p.audience}</p>
+              <h3 class:list={['mt-8 font-serif font-light text-accent', p.large ? 'text-title-lg' : 'text-title']}>{p.title}</h3>
+              <p class="mt-4 text-body-lg">{p.summary}</p>
+            </article>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <p data-reveal="fade" class="mt-12 font-serif text-lead font-light lg:mt-4">Also here when you need us for</p>
+
+  <ul class="mt-6 lg:mt-[46px] lg:w-[98.75%]">
+    {
+      rest.map((p) => (
+        <li
+          data-reveal="fade"
+          class="grid grid-cols-[40px_1fr] border-t border-ink pt-[23px] pb-6 lg:min-h-[92px] lg:grid-cols-[64fr_560fr_640fr] lg:pb-8"
+        >
+          <span class="pt-1 text-micro font-medium tracking-[1px] text-accent">{pad(p.index)}</span>
+          <h3 class="font-serif text-title-sm font-light lg:max-w-[512px]">{p.title}</h3>
+          <p class="col-start-2 mt-2 text-body-lg lg:col-start-3 lg:mt-0 lg:pt-1">{p.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

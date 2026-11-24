@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Souvenir Lt BT (commercial). Drop the licensed woff2 files into public/fonts/ with these names. */
+@font-face {
+  font-family: "Souvenir Lt BT";
+  src: local("Souvenir Lt BT Light"), local("SouvenirLtBT-Light"), url("/fonts/souvenir-lt-bt-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Souvenir Lt BT";
+  src: local("Souvenir Lt BT Demi Italic"), local("SouvenirLtBT-DemiItalic"), url("/fonts/souvenir-lt-bt-demi-italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tokens from the Figma variables on Page 1 ("VS Legal / Desktop"). */
+@theme {
+  --color-ink: #431300; /* text/primary, surface/brand */
+  --color-accent: #5e2d19; /* text/accent, action/primary */
+  --color-page: #eeede6; /* surface/page */
+  --color-mute: #d9d9d9; /* unfilled statement, inactive carousel dot */
+
+  --font-serif: "Souvenir Lt BT", Georgia, serif;
+
+  /* Figma size/line-height pairs; the large sizes scale down below the 1440 artboard. */
+  --text-display: clamp(44px, 5.5556vw, 80px);
+  --text-display--line-height: 1.2; /* 80/96 */
+  --text-h2-xl: clamp(40px, 4.4444vw, 64px);
+  --text-h2-xl--line-height: 1.0625; /* 64/68 */
+  --text-h2: clamp(36px, 3.3333vw, 48px);
+  --text-h2--line-height: 1.0833; /* 48/52 */
+  --text-title-lg: clamp(32px, 2.7778vw, 40px);
+  --text-title-lg--line-height: 1.1; /* 40/44 */
+  --text-title: 32px;
+  --text-title--line-height: 36px;
+  --text-title-sm: 28px;
+  --text-title-sm--line-height: 36px;
+  --text-lead: 24px;
+  --text-lead--line-height: 32px;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
+}
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk);
+}
+
+:root {
+  --gutter: clamp(24px, 5.5556vw, 80px); /* 80px content edge at 1440 */
+  --gutter-lg: clamp(24px, 6.6667vw, 96px); /* 96px content edge at 1440 */
+  scroll-padding-top: 48px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Content edge used by most sections: centred 1440 artboard with an 80px gutter. */
+@utility frame {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Frosted panels (nav, review card): Figma glass fill plus its light 1px edge. */
+@utility glass {
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+
+/* Button component (Figma 8:11): square, 56px tall, light streak sweeps across on hover. */
+@utility btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 12px 20px;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -79px;
+    width: 14px;
+    height: 55px;
+    background: var(--color-mute);
+    filter: blur(19px);
+    transform: translateY(-50%) rotate(-45deg);
+    transition:
+      left 500ms ease,
+      height 500ms ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background-color: var(--color-ink);
+    box-shadow: 4px -4px 4px rgb(0 0 0 / 0.05);
+  }
+
+  &:hover::after {
+    left: calc(100% + 33px);
+    height: 120px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Hide reveal targets only when JS motion will run (class set inline in <head>). */
+.motion [data-reveal] {
+  visibility: hidden;
+}
+
+/* Firm statement fill: fully filled unless the scroll animation is running. */
+.motion [data-fill] {
+  transform: scaleX(0);
+}

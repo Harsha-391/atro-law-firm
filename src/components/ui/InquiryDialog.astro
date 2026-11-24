@@ -1,0 +1,35 @@
+---
+// Not in Figma: modal so the page layout stays exactly as designed. Opened by any [data-open-inquiry] button.
+import { getCollection } from 'astro:content';
+import InquiryForm from './InquiryForm';
+
+const practices = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index).map((p) => p.data.title);
+---
+
+<dialog
+  id="inquiry"
+  aria-labelledby="inquiry-title"
+  data-lenis-prevent
+  class="m-auto max-h-[calc(100dvh-32px)] w-[min(560px,calc(100%-32px))] overflow-y-auto rounded-3xl bg-page p-0 text-ink backdrop:bg-[rgb(67_19_0/0.4)] backdrop:backdrop-blur-[25px]"
+>
+  <div class="relative p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-6">
+      <h2 id="inquiry-title" class="font-serif text-title font-light">Tell us what happened</h2>
+      <button type="button" data-close-inquiry class="cursor-pointer text-body underline-offset-4 hover:underline">
+        Close <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <p class="mt-4 font-serif text-body-lg font-light">No polished brief required. Start with what happened.</p>
+    <InquiryForm client:visible practices={practices} />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#inquiry')!;
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    if (target.closest('[data-open-inquiry]')) dialog.showModal();
+    // A click on the dialog element itself is a click on the backdrop (content sits in the inner div).
+    else if (target === dialog || target.closest('[data-close-inquiry]')) dialog.close();
+  });
+</script>

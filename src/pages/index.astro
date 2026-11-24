@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import FirmStatement from '../components/sections/FirmStatement.astro';
+import PracticeAreas from '../components/sections/PracticeAreas.astro';
+import Commitments from '../components/sections/Commitments.astro';
+import Specialist from '../components/sections/Specialist.astro';
+import People from '../components/sections/People.astro';
+import Process from '../components/sections/Process.astro';
+import StartConversation from '../components/sections/StartConversation.astro';
+import InquiryDialog from '../components/ui/InquiryDialog.astro';
+---
+
+<BaseLayout title="VS Legal Associates LLP">
+  <Header />
+  <main id="main">
+    <Hero />
+    <FirmStatement />
+    <PracticeAreas />
+    <Commitments />
+    <Specialist />
+    <People />
+    <Process />
+    <StartConversation />
+  </main>
+  <Footer />
+  <InquiryDialog />
+</BaseLayout>

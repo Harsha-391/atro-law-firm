@@ -1,0 +1,8 @@
+---
+// Every CTA in the design opens the inquiry dialog.
+interface Props {
+  class?: string;
+}
+---
+
+<button type="button" data-open-inquiry class:list={['btn', Astro.props.class]}><slot /></button>

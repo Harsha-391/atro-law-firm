@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import star from '../../assets/icons/star.svg?url';
+import starHalf from '../../assets/icons/star-half.svg?url';
+
+interface Props {
+  class?: string;
+}
+
+const reviews = await getCollection('testimonials');
+---
+
+<section
+  aria-label="Client reviews"
+  aria-roledescription="carousel"
+  data-reviews
+  class:list={['glass flex w-max max-w-full flex-col gap-4 rounded-3xl bg-[rgb(238_237_230/0.5)] p-6 text-ink', Astro.props.class]}
+>
+  <!-- All slides share one grid cell so the card keeps the size of the largest slide. -->
+  <div class="grid">
+    {
+      reviews.map(({ data }, i) => (
+        <figure
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${reviews.length}`}
+          data-slide
+          class:list={['col-start-1 row-start-1 flex flex-col gap-4 transition-opacity duration-300', i > 0 && 'invisible opacity-0']}
+        >
+          <figcaption class="flex flex-wrap items-center gap-x-10 gap-y-1 font-serif text-[20px] font-semibold italic whitespace-nowrap">
+            <span class="flex shrink-0 items-center gap-2">
+              {data.rating}
+              <span class="sr-only">out of 5</span>
+              <span aria-hidden="true" class="flex items-center gap-1">
+                {Array.from({ length: Math.floor(data.rating) }, () => <img src={star} alt="" width="25" height="24" />)}
+                {data.rating % 1 > 0 && (
+                  <span class="relative h-6 w-3">
+                    <img src={starHalf} alt="" class="absolute top-[-0.37px] left-0 h-[24.36px] w-[23.68px] max-w-none" />
+                  </span>
+                )}
+              </span>
+            </span>
+            <span>“{data.name}”</span>
+          </figcaption>
+          <blockquote class="font-serif text-[16px] leading-normal font-light text-justify [contain:inline-size]">{data.quote}</blockquote>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="flex gap-1.5">
+    {
+      reviews.map((_, i) => (
+        <button
+          type="button"
+          data-dot
+          aria-label={`Show review ${i + 1}`}
+          aria-current={i === 0 ? 'true' : undefined}
+          class="relative h-1 w-3 cursor-pointer rounded-full bg-mute after:absolute after:-inset-x-[3px] after:-inset-y-2.5 aria-current:bg-accent"
+        ></button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
+    const slides = root.querySelectorAll<HTMLElement>('[data-slide]');
+    const dots = root.querySelectorAll<HTMLButtonElement>('[data-dot]');
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        slides.forEach((s, j) => {
+          s.classList.toggle('invisible', j !== i);
+          s.classList.toggle('opacity-0', j !== i);
+        });
+        dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      }),
+    );
+  });
+</script>

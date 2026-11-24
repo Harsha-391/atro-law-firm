@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import gavel from '../../assets/images/conversation-gavel.png';
+import Button from '../ui/Button.astro';
+import { contact } from '../../lib/contact';
+---
+
+<section id="contact" class="relative mx-auto max-w-[1440px] pt-16 pb-16 lg:min-h-[768px] lg:pb-0">
+  <span aria-hidden="true" class="absolute top-0 left-[calc(var(--gutter-lg)-32px)] hidden h-px w-[37.7778%] bg-ink lg:block"></span>
+  <span aria-hidden="true" class="absolute inset-y-0 left-[calc(var(--gutter-lg)-32px)] hidden w-px bg-ink lg:block"></span>
+
+  <div class="px-6 lg:px-[var(--gutter-lg)]">
+    <h2 data-reveal="lines" class="font-serif text-h2-xl font-light">Tell us what’s wrong.<br />We’ll tell you what’s possible.</h2>
+    <div data-reveal="fade" class="mt-10 lg:mt-[152px]">
+      <Button class="w-[248px]">Book an initial call</Button>
+    </div>
+    <p data-reveal="fade" class="mt-11 max-w-[416px] font-serif text-body-lg font-light">No polished brief required.<br />Start with what happened.</p>
+  </div>
+
+  <Image
+    src={gavel}
+    alt=""
+    widths={[496, 992, 1264]}
+    sizes="(min-width: 1024px) 35vw, 100vw"
+    class="mt-12 ml-auto aspect-[496/464] w-full object-cover sm:w-2/3 lg:absolute lg:top-[304px] lg:right-0 lg:mt-0 lg:w-[34.4444%]"
+  />
+
+  <div
+    class="mx-6 mt-6 flex flex-col gap-8 rounded-3xl bg-page px-6 pt-8 pb-6 text-lead backdrop-blur-[10px] lg:absolute lg:top-[512px] lg:left-[54.4444%] lg:m-0 lg:h-[176px] lg:w-[448px]"
+  >
+    <a href={`mailto:${contact.email}`} class="underline-offset-4 hover:underline">{contact.email}</a>
+    <a href={`tel:${contact.phoneHref}`} class="underline-offset-4 hover:underline">{contact.phone}</a>
+  </div>
+</section>

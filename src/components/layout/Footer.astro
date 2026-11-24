@@ -1,0 +1,39 @@
+---
+import { contact } from '../../lib/contact';
+
+const label = 'text-body font-medium text-accent uppercase';
+---
+
+<footer class="relative mx-auto max-w-[1440px] px-6 pt-16 pb-12 lg:pr-[var(--gutter)] lg:pl-[var(--gutter-lg)]">
+  <span aria-hidden="true" class="absolute top-16 left-[calc(var(--gutter-lg)-32px)] hidden h-[448px] w-px bg-ink lg:block"></span>
+
+  <p class="text-lead font-medium">VS Legal Associates LLP</p>
+  <hr class="mt-4 border-ink" />
+
+  <div class="mt-[39px] grid gap-10 lg:grid-cols-[448fr_448fr_368fr] lg:gap-0">
+    <div>
+      <h2 class={label}>New Delhi</h2>
+      <address class="mt-6 text-body not-italic">204, Sunder Nagar<br />New Delhi 110003, India</address>
+    </div>
+    <div class="lg:max-w-[384px]">
+      <h2 class={label}>Professional information</h2>
+      <p class="mt-6 text-body">Advocates enrolled with the Bar Council of Delhi</p>
+      <p class="mt-6 text-body lg:mt-16">Contact the office for registration details.</p>
+    </div>
+    <div>
+      <h2 class={label}>Arrange a meeting</h2>
+      <p class="mt-6 text-body">Call or email before visiting.</p>
+      <a href={`mailto:${contact.email}`} class="mt-6 block w-fit text-body-lg underline-offset-4 hover:underline">{contact.email}</a>
+      <a href={`tel:${contact.phoneHref}`} class="mt-5 block w-fit text-body-lg underline-offset-4 hover:underline">{contact.phone}</a>
+    </div>
+  </div>
+
+  <hr class="mt-11 border-ink" />
+  <p class="mt-[31px] text-body">Please send a short outline first. We’ll confirm how to share confidential documents.</p>
+
+  <div class="mt-16 grid gap-4 text-micro lg:grid-cols-[896fr_368fr] lg:gap-0">
+    <p>© 2026 VS Legal Associates LLP</p>
+    <!-- Privacy policy / Legal notice pages are not designed yet, so these are not links. -->
+    <p class="flex gap-4"><span>Privacy policy</span><span>Legal notice</span></p>
+  </div>
+</footer>

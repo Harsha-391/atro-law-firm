@@ -1,0 +1,35 @@
+---
+const items = [
+  {
+    label: 'Fees, before we start',
+    promise: 'Before we begin, you know the scope, the fees, and what could change them.',
+    width: 'lg:max-w-[544px]',
+  },
+  { label: 'A name, not a switchboard', promise: 'You have a named lawyer to call, not a chain of people to chase.', width: 'lg:max-w-[400px]' },
+  {
+    label: 'The next update is agreed',
+    promise: 'We agree the next milestone and tell you early if the timeline shifts.',
+    width: 'lg:max-w-[460px]',
+  },
+];
+
+// Connector diagram: a tick into each item, a spine joining them, and a long lead-in from the headline.
+const tick = 'lg:before:absolute lg:before:top-[56px] lg:before:h-px lg:before:bg-ink';
+const leadIn = 'lg:before:left-[calc(-24px_-_min(334px,23.194vw))] lg:before:w-[min(334px,23.194vw)]';
+const shortTick = 'lg:before:left-[-75px] lg:before:w-[51px]';
+const spine = 'lg:after:absolute lg:after:top-[56px] lg:after:bottom-[-106px] lg:after:left-[-75px] lg:after:w-px lg:after:bg-ink';
+---
+
+<section class="frame py-16 lg:grid lg:grid-cols-[664fr_616fr] lg:pt-[72px] lg:pb-[116px]">
+  <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:mt-2">No chasing.<br />No guessing.</h2>
+  <ul class="mt-10 flex flex-col gap-10 lg:mt-0 lg:gap-[50px]">
+    {
+      items.map((item, i) => (
+        <li data-reveal="fade" class:list={['relative', tick, i === 0 ? leadIn : shortTick, i < items.length - 1 && spine]}>
+          <h3 class="text-body font-medium text-accent uppercase">{item.label}</h3>
+          <p class:list={['mt-4 font-serif text-title-sm font-light', item.width]}>{item.promise}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

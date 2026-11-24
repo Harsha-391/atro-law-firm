@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../../assets/images/hero-gavel.jpg';
+import Button from '../ui/Button.astro';
+import ReviewCard from '../ui/ReviewCard.astro';
+
+const overlay =
+  'background-image: linear-gradient(107.36deg, #431300 2.906%, rgb(67 19 0 / 0) 56.274%), linear-gradient(206.87deg, rgb(67 19 0 / 0) 34.852%, rgb(67 19 0 / 0.25) 62.089%)';
+---
+
+<section class="relative isolate overflow-hidden text-white lg:h-[808px]">
+  <div aria-hidden="true" class="absolute inset-0 -z-10">
+    <Image
+      src={hero}
+      alt=""
+      widths={[640, 960, 1264]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute top-[-9.05%] left-0 h-[123.86%] w-full max-w-none object-cover"
+    />
+    <div class="absolute inset-0" style={overlay}></div>
+  </div>
+
+  <div class="frame relative pt-36 pb-10 lg:h-full lg:pt-40 lg:pb-0">
+    <div class="max-w-[704px]">
+      <h1 data-reveal="lines" class="font-serif text-display font-light">Legal Clarity<br />for a More Certain<br />Tomorrow</h1>
+      <p data-reveal="fade" class="mt-6 max-w-[656px] text-body-lg lg:text-lead">
+        At VS Legal Associates LLP, we provide pragmatic, principled and effective legal solutions for individuals, businesses and
+        institutions.
+      </p>
+      <div data-reveal="fade" class="mt-8">
+        <Button class="w-[280px]">Tell us what happened</Button>
+      </div>
+    </div>
+    <ReviewCard class="mt-10 lg:absolute lg:right-[var(--gutter)] lg:bottom-[72px] lg:mt-0" />
+  </div>
+</section>
