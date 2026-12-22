@@ -1,0 +1,30 @@
+---
+// `count` stats animate from 0 when scrolled into view; the final value is always in the markup for screen readers and no-JS.
+const stats = [
+  { count: 18, suffix: '+', label: 'Years of practice in cyber and regulatory law' },
+  { count: 650, suffix: '+', label: 'Advocates across every Indian High Court and the Supreme Court' },
+  { count: 9300, suffix: '+', label: 'Cybercrime cases supported, from FIR registration to trial' },
+  { text: 'Contributed to drafting', label: 'India’s Digital Personal Data Protection Act, 2023' },
+];
+const format = (n: number) => n.toLocaleString('en-IN');
+---
+
+<section aria-label="Credentials" class="frame py-10 lg:py-20">
+  <ul class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-0">
+    {
+      stats.map((s, i) => (
+        <li data-reveal="fade-in" class:list={['lg:pr-8', i > 0 && 'lg:border-l lg:border-ink lg:pl-8', s.text && 'order-first col-span-2 border-b border-ink pb-6 lg:order-none lg:col-span-1 lg:border-b-0 lg:pb-0']}>
+          {s.count !== undefined ? (
+            <p class="font-serif text-[36px] leading-none font-light text-accent tabular-nums lg:text-h2">
+              <span class="sr-only">{format(s.count)}{s.suffix}</span>
+              <span aria-hidden="true" data-count={s.count} data-suffix={s.suffix}>{format(s.count)}{s.suffix}</span>
+            </p>
+          ) : (
+            <p class="font-serif text-title-sm font-light text-accent lg:pt-3">{s.text}</p>
+          )}
+          <p class="mt-3 max-w-[340px] text-body lg:mt-4 lg:text-body-lg">{s.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

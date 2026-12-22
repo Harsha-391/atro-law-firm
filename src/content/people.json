@@ -1,26 +1,15 @@
 [
   {
-    "id": "vihaan-suri",
-    "name": "Vihaan Suri",
-    "role": "Founding partner",
-    "practices": ["01 / Corporate law", "03 / Dispute resolution"],
+    "id": "varad-kanade",
+    "name": "Varad Kanade",
+    "role": "Founding Partner & Director",
+    "credentials": "Supreme Court of India · Bombay High Court",
+    "bio": "Anchors the firm’s litigation, regulatory representation, and constitutional remedies work, with a focus on fintech, cyber law, and data protection. Directs a national advocate network spanning every High Court and the Supreme Court of India, and contributed to the drafting of India’s Digital Personal Data Protection Act, 2023.",
+    "practices": [
+      "FinTech & Regulatory Law",
+      "Cyber Law & Data Protection"
+    ],
     "photo": "../assets/images/people-working-desk.png",
     "photoAlt": "Hands resting on a wooden desk beside a closed notebook"
-  },
-  {
-    "id": "ananya-rao",
-    "name": "Ananya Rao",
-    "role": "Partner",
-    "practices": ["02 / FinTech", "08 / Cyber law"],
-    "photo": "../assets/images/people-notebook.png",
-    "photoAlt": "Hands holding a notebook against a dark suit jacket"
-  },
-  {
-    "id": "kabir-mehta",
-    "name": "Kabir Mehta",
-    "role": "Associate",
-    "practices": ["04 / Property", "10 / Regulatory compliance"],
-    "photo": "../assets/images/people-pen-papers.png",
-    "photoAlt": "Hands holding a pen over case papers on a desk"
   }
 ]

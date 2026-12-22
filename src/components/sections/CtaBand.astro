@@ -1,0 +1,27 @@
+---
+import Button from '../ui/Button.astro';
+
+interface Props {
+  message: string;
+  /** The section above is a TrailFrame: this block redraws the page spine from there. */
+  joined?: boolean;
+}
+const { message, joined = false } = Astro.props;
+---
+
+<section class:list={['relative', joined && 'bg-page']}>
+  {
+    joined && (
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]">
+        <span data-line="y" class="absolute inset-y-0 left-[calc(var(--gutter-lg)-32px)] hidden w-px bg-ink lg:block" />
+      </div>
+    )
+  }
+  <div class="mx-auto max-w-[1440px] px-6 py-16 lg:px-[var(--gutter-lg)] lg:py-24">
+    <h2 data-reveal="lines" class="max-w-[900px] font-serif text-h2 font-light">{message}</h2>
+    <div data-reveal="fade" class="mt-10">
+      <Button class="w-[248px]">Book an initial call</Button>
+    </div>
+    <p data-reveal="fade" class="mt-8 max-w-[416px] font-serif text-body-lg font-light">No polished brief required.<br />Start with what happened.</p>
+  </div>
+</section>

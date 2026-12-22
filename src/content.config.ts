@@ -18,9 +18,11 @@ const people = defineCollection({
     z.object({
       name: z.string(),
       role: z.string(),
+      credentials: z.string(),
+      bio: z.string(),
       practices: z.array(z.string()),
-      photo: image(),
-      photoAlt: z.string(),
+      photo: image().optional(),
+      photoAlt: z.string().optional(),
     }),
 });
 

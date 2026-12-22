@@ -1,0 +1,29 @@
+---
+// A two-column section framed by one scroll-drawn path: in from the page spine across the top,
+// down the middle divider, and back to the spine along the bottom (see the [data-trail] script).
+// The page spine is covered here (bg-page) and resumes below, so it must be re-drawn by the next block (SpineSegment/CtaBand joined).
+interface Props {
+  class?: string;
+  /** false: only the scroll-drawn middle divider (no top/bottom path, no spine cover). */
+  trail?: boolean;
+}
+const { trail = true } = Astro.props;
+const spine = 'calc((100% - min(100%, 1440px)) / 2 + var(--gutter-lg) - 32px)';
+const middle = 'calc(100% - ((100% - min(100%, 1440px)) / 2 + min(100%, 1440px) * 0.422222))';
+const lineStyle = `left:${spine};right:${middle}`;
+---
+
+<section data-trail={trail ? '' : undefined} class:list={['relative', trail && 'bg-page']}>
+  {
+    trail && (
+      <>
+        <span aria-hidden="true" data-line="x" data-trail-part="top" class="absolute top-0 hidden h-px bg-ink lg:block" style={lineStyle} />
+        <span aria-hidden="true" data-line="x-end" data-trail-part="bottom" class="absolute bottom-0 hidden h-px bg-ink lg:block" style={lineStyle} />
+      </>
+    )
+  }
+  <div class:list={['relative mx-auto max-w-[1440px] px-6 py-16 lg:grid lg:grid-cols-[608fr_832fr] lg:px-0 lg:pt-20', Astro.props.class]}>
+    <span aria-hidden="true" data-line="y" data-trail-part={trail ? 'mid' : undefined} class="absolute inset-y-0 left-[42.2222%] hidden w-px bg-ink lg:block"></span>
+    <slot />
+  </div>
+</section>

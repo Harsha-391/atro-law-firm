@@ -58,6 +58,12 @@
   scroll-padding-top: 48px;
 }
 
+/* Reveal animations start offset sideways; clip (not hidden) keeps position:sticky working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -81,20 +87,10 @@ html:has(dialog[open]) {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
 }
 
-/* Button component (Figma 8:11): square, 56px tall, light streak sweeps across on hover. */
-@utility btn {
+/* Button hover: background darkens and a light streak sweeps across. Shared by every button. */
+@utility btn-fx {
   position: relative;
   overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: 12px 20px;
-  background-color: var(--color-accent);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: normal;
   cursor: pointer;
   transition:
     background-color 180ms ease,
@@ -133,6 +129,22 @@ html:has(dialog[open]) {
   }
 }
 
+/* Page button (Figma 8:11): round, 56px tall. */
+@utility btn {
+  @apply btn-fx;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 12px 20px;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+}
+
 /* Hide reveal targets only when JS motion will run (class set inline in <head>). */
 .motion [data-reveal] {
   visibility: hidden;
@@ -142,3 +154,114 @@ html:has(dialog[open]) {
 .motion [data-fill] {
   transform: scaleX(0);
 }
+
+/* Small-caps label styles repeated across the site (tile eyebrows, field labels, role lines). */
+@utility eyebrow {
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+@utility label {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Scroll-drawn hairlines: horizontal rules draw left to right (or, when anchored to a spine, right to left) when they enter view,
+   vertical spines grow with scroll progress through their section. Fully drawn without JS or with reduced motion. */
+.motion [data-line="x"] {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+/* Rules that end at a vertical spine draw outward from it, right to left. */
+.motion [data-line="x-end"] {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.motion [data-line="y"] {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Scrollytelling steps: each step waits dimmed and nudged right, then slides in from the right and lights up as it is reached. */
+.motion [data-step] {
+  opacity: 0.35;
+  transform: translateX(40px);
+  transition:
+    opacity 600ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Variant: enter from the left instead. */
+.motion [data-step="left"] {
+  transform: translateX(-40px);
+}
+.motion [data-step][data-active] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Side column that stays in view while reading. It rises into the space the header leaves when it hides on scroll. */
+@utility sticky-aside {
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 128px;
+    align-self: start;
+    transition: top 300ms ease-out;
+
+    html:has([data-header][data-hidden]) & {
+      top: 32px;
+    }
+  }
+}
+
+/* Ruled list row: on hover a primary-colour fill rises from below and the text turns light. */
+@utility row-hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    transform: translateY(100%);
+    transition: transform 500ms ease-out;
+  }
+
+  &:hover::before {
+    transform: none;
+  }
+
+  & :where(*) {
+    transition: color 300ms ease;
+  }
+
+  &:hover :where(*) {
+    color: var(--color-page);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+/* Slim, on-palette scrollbar inside the inquiry dialog; sits inside the rounded corners. */
+.inquiry-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 35%, transparent) transparent;
+}
+
+/* The field underline changes colour on focus instead of a boxed outline. */
+form :is(input, select, textarea):focus-visible {
+  outline: none;
+}
+

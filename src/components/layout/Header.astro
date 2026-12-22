@@ -1,33 +1,170 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../../assets/images/vs-monogram.png';
+import { getCollection } from 'astro:content';
+import logo from '../../assets/images/vs-logo.svg';
 import arrow from '../../assets/icons/arrow-up-right.svg?url';
+import { practiceHref } from '../../lib/practice-links';
+import { primaryNav, routes } from '../../lib/site';
 
-const links = [
-  { href: '#firm', label: 'The firm' },
-  { href: '#expertise', label: 'Expertise' },
-  { href: '#people', label: 'Our people' },
-  { href: '#contact', label: 'Contact' },
-];
+const practices = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index);
+const menus = {
+  practices: practices.map((p) => ({
+    label: p.data.title,
+    // Practices with a detail page are emphasised; the rest point at their entry on the hub.
+    href: practiceHref[p.id] ?? `${routes.expertise}#${p.id}`,
+    live: Boolean(practiceHref[p.id]),
+  })),
+};
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href?: string) => Boolean(href) && (current === href || current.startsWith(`${href}/`));
+// The underline sits on the label only: text-decoration would otherwise also draw through the rotating caret.
+const label = 'underline-offset-4 group-hover/link:underline group-aria-[current=page]/link:underline';
+const caret = 'text-micro transition-transform group-focus-within:rotate-180 group-hover:rotate-180';
 ---
 
-<header class="fixed inset-x-0 top-4 z-40 lg:top-8">
+<header
+  data-header
+  class="fixed inset-x-0 top-4 z-40 transition-transform duration-300 ease-out data-[hidden]:-translate-y-[150%] data-[hidden]:focus-within:translate-y-0 motion-reduce:transition-none lg:top-8"
+>
   <nav aria-label="Primary" class="frame">
-    <div class="glass relative flex h-16 items-center justify-between rounded-full bg-white/60 pr-2 pl-5 lg:h-[76px] lg:pr-3 lg:pl-7">
-      <a href="/" aria-label="VS Legal Associates LLP, home">
-        <Image src={logo} alt="" width={67} height={56} densities={[1, 2]} class="h-12 w-auto object-cover lg:h-14" loading="eager" />
+    <div class="glass relative flex h-16 items-center justify-between gap-3 rounded-full bg-white/60 pr-2 pl-4 sm:pl-5 lg:h-[76px] lg:gap-6 lg:pr-3 lg:pl-7">
+      <a href={routes.home} aria-label="VS Legal Associates LLP, home" class="min-w-0 shrink">
+        <Image src={logo} alt="" width={2716} height={840} class="h-9 w-auto min-[400px]:h-11 lg:h-14" loading="eager" />
       </a>
-      <ul class="absolute left-[calc(50%-17.5px)] hidden -translate-x-1/2 gap-8 text-body whitespace-nowrap lg:flex">
-        {links.map((l) => <li><a href={l.href} class="underline-offset-4 hover:underline">{l.label}</a></li>)}
+
+      <ul class="hidden items-center gap-6 text-body whitespace-nowrap lg:flex xl:gap-10">
+        {
+          primaryNav.map((item) => {
+            const menu = 'menu' in item ? menus[item.menu] : undefined;
+            const href = 'href' in item ? item.href : undefined;
+            return (
+              <li class:list={[menu && 'group relative']}>
+                {href ? (
+                  <a href={href} aria-current={isCurrent(href) ? 'page' : undefined} class="group/link inline-flex items-center gap-1">
+                    <span class={label}>{item.label}</span>
+                    {menu && <span aria-hidden="true" class={caret}>▾</span>}
+                  </a>
+                ) : (
+                  <button type="button" aria-haspopup="true" class="group/link inline-flex cursor-pointer items-center gap-1">
+                    <span class={label}>{item.label}</span>
+                    <span aria-hidden="true" class={caret}>▾</span>
+                  </button>
+                )}
+                {menu && (
+                  <div class:list={['invisible absolute top-full pt-6 opacity-0 transition-opacity duration-180 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100', 'left-1/2 w-[420px] -translate-x-1/2']}>
+                    <ul class="rounded-3xl border border-ink bg-page px-8 py-4 whitespace-normal">
+                      {menu.map((m) => (
+                        <li class="border-b border-ink/20 py-2.5 last:border-b-0">
+                          <a href={m.href} class:list={['block underline-offset-4 hover:underline', m.live ? 'font-medium text-accent' : 'text-ink/70']}>{m.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+            );
+          })
+        }
       </ul>
-      <button
-        type="button"
-        data-open-inquiry
-        class="flex h-12 cursor-pointer items-center gap-6 rounded-full bg-accent px-6 text-[14px] font-medium text-page transition-colors duration-180 hover:bg-ink lg:h-[52px]"
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          data-open-inquiry
+          class="btn-fx flex h-11 shrink-0 items-center gap-3 rounded-full bg-accent px-4 text-[14px] font-medium whitespace-nowrap text-page min-[400px]:h-12 min-[400px]:gap-6 min-[400px]:px-6 lg:h-[52px]"
+        >
+          Let’s talk
+          <img src={arrow} alt="" width="20" height="20" class="hidden min-[400px]:block" />
+        </button>
+        <button
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+          class="flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-ink/30 lg:hidden"
+        >
+          <span class="h-px w-5 bg-ink transition-transform duration-200 [[aria-expanded=true]_&]:translate-y-[3px] [[aria-expanded=true]_&]:rotate-45"></span>
+          <span class="h-px w-5 bg-ink transition-transform duration-200 [[aria-expanded=true]_&]:-translate-y-[3px] [[aria-expanded=true]_&]:-rotate-45"></span>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        hidden
+        class="absolute inset-x-0 top-full mt-2 max-h-[calc(100svh-7rem)] overflow-y-auto rounded-3xl border border-ink bg-page px-6 py-4 lg:hidden"
       >
-        Let’s talk
-        <img src={arrow} alt="" width="20" height="20" />
-      </button>
+        <ul>
+          {
+            primaryNav.map((item) => {
+              const href = 'href' in item ? item.href : undefined;
+              const menu = 'menu' in item ? menus[item.menu] : undefined;
+              return (
+                <li class="border-b border-ink/20 last:border-b-0">
+                  {menu ? (
+                    <details class="group/m">
+                      <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-body [&::-webkit-details-marker]:hidden">
+                        {item.label}
+                        <span aria-hidden="true" class="text-micro transition-transform group-open/m:rotate-180">▾</span>
+                      </summary>
+                      <ul class="pb-3">
+                        {href && (
+                          <li class="py-2 text-accent">
+                            <a href={href} class="font-medium">All expertise</a>
+                          </li>
+                        )}
+                        {menu.map((m) => (
+                          <li class="py-2">
+                            <a href={m.href} class:list={[m.live ? 'font-medium text-accent' : 'text-ink/70']}>{m.label}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <a href={href} aria-current={isCurrent(href) ? 'page' : undefined} class="block py-3.5 text-body">{item.label}</a>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
     </div>
   </nav>
 </header>
+
+<script>
+  // Hide on scroll down, reveal on any scroll up. Always visible near the top of the page.
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const THRESHOLD = 6;
+  const TOP_OFFSET = 120;
+  let lastY = window.scrollY;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const delta = window.scrollY - lastY;
+      if (Math.abs(delta) < THRESHOLD) return;
+      header.toggleAttribute('data-hidden', delta > 0 && window.scrollY > TOP_OFFSET);
+      lastY = window.scrollY;
+    },
+    { passive: true },
+  );
+</script>
+
+<script>
+  // Mobile menu: toggle, close on link tap, Escape, or when growing to the desktop layout.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const panel = document.getElementById('mobile-menu')!;
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  };
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  panel.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

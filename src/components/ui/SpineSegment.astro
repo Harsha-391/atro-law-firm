@@ -1,0 +1,10 @@
+---
+// Re-draws the page spine for the sections after a TrailFrame, so it only appears once the trail has reached it.
+---
+
+<div class="relative bg-page">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]">
+    <span data-line="y" class="absolute inset-y-0 left-[calc(var(--gutter-lg)-32px)] hidden w-px bg-ink lg:block"></span>
+  </div>
+  <slot />
+</div>

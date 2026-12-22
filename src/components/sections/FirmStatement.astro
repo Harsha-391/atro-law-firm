@@ -4,22 +4,28 @@
 import mask from '../../assets/images/statement-mask.svg?url';
 
 const maskStyle = `mask: url(${mask}) 0 0 / 100% 100% no-repeat; -webkit-mask: url(${mask}) 0 0 / 100% 100% no-repeat`;
+// The last bar is taller so the descenders of the final line (the "g" in "enough") are not clipped.
 const rowTop = (i: number) => `top: ${((78 * i - 12.92) / 380.8) * 100}%`;
+const statement = 'You shouldn’t need a second lawyer to explain the first one’s advice. Clear, simple guidance should be enough to understand your case';
 ---
 
 <section id="firm" aria-label="The firm" class="frame flex justify-center py-12 lg:py-20">
   <p class="sr-only">
     You shouldn’t need a second lawyer to explain the first one’s advice. Clear, simple guidance should be enough to understand your case
   </p>
-  <div data-statement aria-hidden="true" class="relative aspect-[1023/308] w-full max-w-[1023px]">
+  <div data-statement aria-hidden="true" class="relative hidden aspect-[1023/308] w-full max-w-[1023px] md:block">
     <div class="absolute top-[4.1948%] left-[1.6756%] h-[123.636%] w-[96.5443%]" style={maskStyle}>
       {
         [0, 1, 2, 3].map((i) => (
-          <div class="absolute inset-x-0 h-[20.483%] bg-mute" style={rowTop(i)}>
+          <div class:list={['absolute inset-x-0 bg-ink/55', i === 3 ? 'h-[24%]' : 'h-[20.483%]']} style={rowTop(i)}>
             <div data-fill class="h-full origin-left bg-ink" />
           </div>
         ))
       }
     </div>
   </div>
+  {/* Phones: the outlined mask would shrink the text, so use real type at a readable size. */}
+  <p data-statement-words aria-hidden="true" class="font-serif text-[32px] leading-[1.2] font-light text-balance text-ink min-[400px]:text-[36px] md:hidden">
+    {statement.split(' ').map((w) => (<><span data-word>{w}</span>{' '}</>))}
+  </p>
 </section>

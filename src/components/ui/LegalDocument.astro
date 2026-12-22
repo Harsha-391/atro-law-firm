@@ -1,0 +1,26 @@
+---
+import type { LegalSection } from '../../content/legal';
+import { legalUpdated } from '../../content/legal';
+
+interface Props {
+  sections: LegalSection[];
+}
+---
+
+<section class="frame py-16 lg:py-24">
+  <p class="text-micro font-medium tracking-[1px] text-ink/70 uppercase">Last updated {legalUpdated}</p>
+  <ol class="mt-8 border-b border-ink">
+    {
+      Astro.props.sections.map((s, i) => (
+        <li class="grid gap-4 border-t border-ink py-8 lg:grid-cols-[96px_320px_1fr] lg:gap-0">
+          <span class="text-body font-medium text-accent lg:pt-1">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="font-serif text-title-sm font-medium text-ink">{s.heading}</h2>
+          <div class="max-w-[640px] space-y-4 text-body-lg">
+            {s.paragraphs?.map((p) => <p>{p}</p>)}
+            {s.items && <ul class="list-disc space-y-2 pl-5 marker:text-accent">{s.items.map((it) => <li>{it}</li>)}</ul>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

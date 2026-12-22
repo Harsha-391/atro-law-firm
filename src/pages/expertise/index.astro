@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import IndexRow from '../../components/ui/IndexRow.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import { practiceHref } from '../../lib/practice-links';
+
+const practices = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index);
+---
+
+<PageLayout
+  title="Expertise"
+  heading="Ten practices. One standard."
+  crumbs={[{ label: 'Expertise' }]}
+  intro="Start with the issue in front of you. We’ll help you find the right expertise."
+>
+  <section class="frame py-16 lg:py-24">
+    <ol class="border-b border-ink">
+      {practices.map(({ id, data: p }) => <IndexRow id={id} number={p.index} title={p.title} eyebrow={p.audience} summary={p.summary} href={practiceHref[id]} />)}
+    </ol>
+  </section>
+
+  <CtaBand message="Not sure which one fits? Tell us what’s happening." />
+</PageLayout>

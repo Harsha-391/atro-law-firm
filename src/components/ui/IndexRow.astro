@@ -1,0 +1,27 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+// One hairline-ruled row of an index list: number, title (with optional eyebrow), summary, optional link.
+interface Props {
+  id?: string;
+  number: number;
+  title: string;
+  eyebrow?: string;
+  summary: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { id, number, title, eyebrow, summary, href, linkLabel = 'Learn more' } = Astro.props;
+---
+
+<li id={id} data-reveal="fade-in" class="row-hover grid grid-cols-[40px_1fr] gap-y-3 border-t border-ink py-8 lg:grid-cols-[64fr_560fr_640fr] lg:px-6 lg:py-10">
+  <span class="pt-1.5 text-micro font-semibold tracking-[1px] text-ink">{String(number).padStart(2, '0')}</span>
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 class:list={['font-serif text-title-sm font-medium text-ink lg:max-w-[512px]', eyebrow && 'mt-3']}>{title}</h2>
+  </div>
+  <div class="col-start-2 lg:col-start-3">
+    <p class="text-body-lg font-medium text-ink/70">{summary}</p>
+    {href && <a href={href} class="eyebrow mt-4 inline-block underline-offset-4 hover:underline">{linkLabel}<ArrowIcon /></a>}
+  </div>
+</li>

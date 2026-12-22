@@ -1,12 +1,12 @@
 [
-  { "id": "corporate-commercial", "index": 1, "title": "Corporate & Commercial Law", "summary": "Corporate advisory, governance, contracts, compliance", "audience": "Running a business" },
-  { "id": "fintech-financial-regulatory", "index": 2, "title": "FinTech & Financial Regulatory Law", "summary": "RBI compliance, banking, digital payments", "audience": "Financial businesses" },
-  { "id": "litigation-dispute-resolution", "index": 3, "title": "Litigation & Dispute Resolution", "summary": "Civil, commercial, criminal litigation, arbitration", "audience": "When a dispute needs resolving" },
-  { "id": "real-estate-property", "index": 4, "title": "Real Estate & Property Law", "summary": "Property disputes, title verification, documentation" },
-  { "id": "family-matrimonial", "index": 5, "title": "Family & Matrimonial Law", "summary": "Divorce, custody, maintenance, marriage" },
-  { "id": "intellectual-property", "index": 6, "title": "Intellectual Property Rights", "summary": "Patent, trademark, copyright, design protection" },
-  { "id": "consumer-protection-advertising", "index": 7, "title": "Consumer Protection & Advertising Law", "summary": "Marketing claims, consumer disputes, product liability" },
-  { "id": "cyber-data-protection", "index": 8, "title": "Cyber Law & Data Protection", "summary": "Cybercrime, privacy, digital fraud, cybersecurity", "audience": "Digital businesses & individuals" },
+  { "id": "corporate-commercial", "index": 3, "title": "Corporate & Commercial Law", "summary": "Corporate advisory, governance, contracts, compliance", "audience": "Running a business" },
+  { "id": "fintech-financial-regulatory", "index": 1, "title": "FinTech & Financial Regulatory Law", "summary": "RBI compliance, banking, digital payments", "audience": "Financial businesses" },
+  { "id": "litigation-dispute-resolution", "index": 4, "title": "Litigation & Dispute Resolution", "summary": "Civil, commercial, criminal litigation, arbitration", "audience": "When a dispute needs resolving" },
+  { "id": "real-estate-property", "index": 5, "title": "Real Estate & Property Law", "summary": "Property disputes, title verification, documentation" },
+  { "id": "family-matrimonial", "index": 6, "title": "Family & Matrimonial Law", "summary": "Divorce, custody, maintenance, marriage" },
+  { "id": "intellectual-property", "index": 7, "title": "Intellectual Property Rights", "summary": "Patent, trademark, copyright, design protection" },
+  { "id": "consumer-protection-advertising", "index": 8, "title": "Consumer Protection & Advertising Law", "summary": "Marketing claims, consumer disputes, product liability" },
+  { "id": "cyber-data-protection", "index": 2, "title": "Cyber Law & Data Protection", "summary": "Cybercrime, privacy, digital fraud, cybersecurity", "audience": "Digital businesses & individuals" },
   { "id": "employment-labour", "index": 9, "title": "Employment & Labour Law", "summary": "Employment disputes, labour compliance, POSH" },
   { "id": "audit-regulatory-compliance", "index": 10, "title": "Audit & Regulatory Compliance", "summary": "Legal audits, risk assessment, governance" }
 ]

@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import LegalDocument from '../components/ui/LegalDocument.astro';
+import { privacyPolicy } from '../content/legal';
+---
+
+<PageLayout title="Privacy policy" crumbs={[{ label: 'Privacy policy' }]} intro="What we collect when you contact us, why, and what you can ask of us.">
+  <LegalDocument sections={privacyPolicy} />
+</PageLayout>

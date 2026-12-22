@@ -1,0 +1,50 @@
+---
+import ArrowIcon from '../components/ui/ArrowIcon.astro';
+import { getCollection } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import InquiryForm from '../components/ui/InquiryForm';
+import { contact } from '../lib/contact';
+import { mapsUrl, offices } from '../lib/site';
+
+const practices = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index).map((p) => p.data.title);
+const link = 'block w-fit text-body-lg underline-offset-4 hover:underline';
+---
+
+<PageLayout
+  title="Contact"
+  crumbs={[{ label: 'Contact' }]}
+  intro="Tell us what’s wrong. We’ll tell you what’s possible. No polished brief required — start with what happened."
+>
+  <section class="frame grid gap-16 py-16 lg:grid-cols-[1fr_560px] lg:gap-[96px] lg:py-24">
+    <div class="flex flex-col gap-12">
+      <div class="grid gap-10 sm:grid-cols-2">
+        {
+          offices.map((o) => (
+            <div data-reveal="fade-in" class="border-t border-ink pt-6">
+              <h2 class="label">{o.city}</h2>
+              <address class="mt-6 text-body-lg not-italic">
+                {o.lines.map((line, i) => (<>{i > 0 && <br />}{line}</>))}
+              </address>
+              <a href={mapsUrl(o.mapQuery)} target="_blank" rel="noopener noreferrer" class="eyebrow mt-4 inline-block underline-offset-4 hover:underline">
+                Open in Maps<ArrowIcon /><span class="sr-only"> ({o.city}, opens in a new tab)</span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+
+      <div data-reveal="fade-in" class="border-t border-ink pt-6">
+        <h2 class="label">Arrange a meeting</h2>
+        <p class="mt-6 text-body">Call or email before visiting.</p>
+        <a href={`mailto:${contact.email}`} class:list={['mt-6', link]}>{contact.email}</a>
+        <a href={`tel:${contact.phoneHref}`} class:list={['mt-4', link]}>{contact.phone}</a>
+      </div>
+    </div>
+
+    <div data-reveal="fade-in" class="rounded-3xl border-t-4 border-accent bg-white/60 px-8 py-8 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8)] lg:self-start">
+      <h2 class="font-serif text-title font-light text-accent">Tell us what happened</h2>
+      <p class="mt-4 text-body">Please send a short outline first. We’ll confirm how to share confidential documents.</p>
+      <InquiryForm client:visible practices={practices} idPrefix="contact" />
+    </div>
+  </section>
+</PageLayout>

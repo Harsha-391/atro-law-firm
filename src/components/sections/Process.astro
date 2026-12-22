@@ -1,4 +1,10 @@
 ---
+import TrailFrame from '../ui/TrailFrame.astro';
+interface Props {
+  /** Draw the full scroll path (top, middle, bottom) around the section. */
+  trail?: boolean;
+}
+const { trail = false } = Astro.props;
 const steps = [
   { title: 'Tell us the issue.', detail: 'We listen, ask questions, and identify what needs attention.' },
   { title: 'See the options.', detail: 'You hear the routes, the risks, and the likely costs.' },
@@ -8,26 +14,24 @@ const steps = [
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="relative mx-auto max-w-[1440px] px-6 py-16 lg:grid lg:grid-cols-[608fr_832fr] lg:px-0 lg:pt-20 lg:pb-[71px]">
-  <span aria-hidden="true" class="absolute inset-y-0 left-[42.2222%] hidden w-px bg-ink lg:block"></span>
-
+<TrailFrame trail={trail} class="lg:pb-[71px]">
   <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:pl-[var(--gutter-lg)]">What happens<br />after hello.</h2>
 
-  <div class="mt-10 lg:mt-0 lg:pr-[var(--gutter)] lg:pl-8">
-    <ol class="border-b border-ink">
-      {
-        steps.map((s, i) => (
-          <li data-reveal="fade" class="grid grid-cols-[64px_1fr] border-t border-ink pt-[15px] pb-5 lg:grid-cols-[96fr_624fr]">
-            <span class="mt-2 text-body font-medium text-accent">
-              {pad(i + 1)} / {pad(steps.length)}
-            </span>
-            <div>
-              <h3 class="font-serif text-[28px] leading-8 font-light">{s.title}</h3>
-              <p class="mt-4 text-body-lg">{s.detail}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-</section>
+    <div class="mt-10 lg:mt-0 lg:pr-[var(--gutter)] lg:pl-8">
+      <ol data-steps class="border-b border-ink">
+        {
+          steps.map((s, i) => (
+            <li data-step class="row-hover grid grid-cols-[64px_1fr] border-t border-ink px-6 pt-[15px] pb-5 lg:grid-cols-[96fr_624fr]">
+              <span class="mt-2 text-body font-medium text-accent">
+                {pad(i + 1)} / {pad(steps.length)}
+              </span>
+              <div>
+                <h3 class="font-serif text-[28px] leading-8 font-light">{s.title}</h3>
+                <p class="mt-4 text-body-lg">{s.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+</TrailFrame>

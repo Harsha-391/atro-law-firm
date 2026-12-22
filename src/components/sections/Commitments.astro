@@ -22,12 +22,12 @@ const spine = 'lg:after:absolute lg:after:top-[56px] lg:after:bottom-[-106px] lg
 
 <section class="frame py-16 lg:grid lg:grid-cols-[664fr_616fr] lg:pt-[72px] lg:pb-[116px]">
   <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:mt-2">No chasing.<br />No guessing.</h2>
-  <ul class="mt-10 flex flex-col gap-10 lg:mt-0 lg:gap-[50px]">
+  <ul class="mt-8 flex flex-col gap-4 lg:mt-0 lg:gap-[50px]">
     {
       items.map((item, i) => (
-        <li data-reveal="fade" class:list={['relative', tick, i === 0 ? leadIn : shortTick, i < items.length - 1 && spine]}>
+        <li data-reveal="fade-in" class:list={['relative max-lg:rounded-3xl max-lg:border max-lg:border-ink max-lg:bg-white/40 max-lg:p-6', tick, i === 0 ? leadIn : shortTick, i < items.length - 1 && spine]}>
           <h3 class="text-body font-medium text-accent uppercase">{item.label}</h3>
-          <p class:list={['mt-4 font-serif text-title-sm font-light', item.width]}>{item.promise}</p>
+          <p class:list={['mt-4 font-serif text-[26px] leading-[1.2] font-light lg:text-title-sm', item.width]}>{item.promise}</p>
         </li>
       ))
     }

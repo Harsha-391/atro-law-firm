@@ -1,8 +1,10 @@
 ---
+import ArrowIcon from '../ui/ArrowIcon.astro';
 import { getCollection } from 'astro:content';
+import { practiceHref } from '../../lib/practice-links';
 
 const all = (await getCollection('practiceAreas')).sort((a, b) => a.data.index - b.data.index);
-const get = (id: string) => all.find((p) => p.id === id)!.data;
+const get = (id: string) => ({ ...all.find((p) => p.id === id)!.data, href: practiceHref[id] });
 
 // Staggered featured cards: two overlapping stacks, widths as % of the Figma 1280 frame.
 // Vertical padding differs by 1px between cards in Figma (28/24 vs 27/23, including the 4px top border).
@@ -17,6 +19,8 @@ const rightStack = [
 ];
 const featured = [...leftStack, ...rightStack].map((p) => p.index);
 const rest = all.map((p) => p.data).filter((p) => !featured.includes(p.index));
+// On phones the two stacks are flattened, so order the cards by their number (01–04).
+const phoneOrder = ['order-1', 'order-2', 'order-3', 'order-4'];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -31,22 +35,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
       [leftStack, rightStack].map((stack, s) => (
         <div
           class:list={[
-            'flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:gap-[30px]',
+            'contents lg:flex lg:flex-col lg:col-start-1 lg:row-start-1 lg:gap-[30px]',
             s === 0 ? 'lg:w-[58.125%]' : 'lg:w-[49.531%] lg:items-end lg:justify-self-end',
           ]}
         >
           {stack.map((p) => (
             <article
-              data-reveal="fade"
+              data-reveal="fade-in"
               class:list={[
-                'rounded-3xl border-t-4 border-accent bg-white/60 px-8 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8)]',
+                'rounded-3xl border-t-4 border-accent bg-white/60 px-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8)]',
+                phoneOrder[p.index - 1],
+                'lg:order-none',
                 p.width,
                 p.pad,
               ]}
             >
-              <p class="text-micro font-medium tracking-[0.4px] text-accent uppercase">{p.audience}</p>
-              <h3 class:list={['mt-8 font-serif font-light text-accent', p.large ? 'text-title-lg' : 'text-title']}>{p.title}</h3>
-              <p class="mt-4 text-body-lg">{p.summary}</p>
+              <p class="flex items-baseline gap-4 text-micro font-medium tracking-[0.4px] text-accent uppercase">
+                <span class="font-semibold tracking-[1px] text-ink">{pad(p.index)}</span>
+                {p.audience}
+              </p>
+              <h3 class:list={['mt-5 lg:mt-8 font-serif font-light text-accent', p.large ? 'text-title-lg' : 'text-title']}>{p.title}</h3>
+              <p class="mt-3 text-body-lg lg:mt-4">{p.summary}</p>
+              {p.href && (
+                <a href={p.href} class="mt-6 inline-block text-micro font-medium tracking-[0.4px] text-accent uppercase underline-offset-4 hover:underline">
+                  Learn more<ArrowIcon />
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -56,16 +70,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <p data-reveal="fade" class="mt-12 font-serif text-lead font-light lg:mt-4">Also here when you need us for</p>
 
-  <ul class="mt-6 lg:mt-[46px] lg:w-[98.75%]">
+  <ul data-steps class="mt-6 lg:mt-[46px] lg:w-[98.75%]">
     {
       rest.map((p) => (
         <li
-          data-reveal="fade"
-          class="grid grid-cols-[40px_1fr] border-t border-ink pt-[23px] pb-6 lg:min-h-[92px] lg:grid-cols-[64fr_560fr_640fr] lg:pb-8"
+          data-step="left"
+          class="row-hover grid grid-cols-[40px_1fr] border-t border-ink py-7 lg:-mx-6 lg:grid-cols-[64fr_560fr_640fr] lg:px-6 lg:pt-8 lg:pb-9"
         >
-          <span class="pt-1 text-micro font-medium tracking-[1px] text-accent">{pad(p.index)}</span>
-          <h3 class="font-serif text-title-sm font-light lg:max-w-[512px]">{p.title}</h3>
-          <p class="col-start-2 mt-2 text-body-lg lg:col-start-3 lg:mt-0 lg:pt-1">{p.summary}</p>
+          <span class="pt-1.5 text-micro font-semibold tracking-[1px] text-ink transition-colors duration-300 group-hover:text-page">{pad(p.index)}</span>
+          <h3 class="font-serif text-title-sm font-medium text-ink transition-colors duration-300 group-hover:text-page lg:max-w-[512px]">{p.title}</h3>
+          <div class="col-start-2 mt-3 lg:col-start-3 lg:mt-0">
+            <p class="hidden text-body-lg lg:block font-medium text-ink/70 transition-colors duration-300 group-hover:text-page/85">{p.summary}</p>
+            <a href={practiceHref[p.id]} class="mt-1 inline-block lg:mt-4 text-micro font-medium tracking-[0.4px] text-accent uppercase underline-offset-4 transition-colors duration-300 group-hover:text-page hover:underline">
+              Learn more<ArrowIcon />
+            </a>
+          </div>
         </li>
       ))
     }

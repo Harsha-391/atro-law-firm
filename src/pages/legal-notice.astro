@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import LegalDocument from '../components/ui/LegalDocument.astro';
+import { legalNotice } from '../content/legal';
+---
+
+<PageLayout title="Legal notice" crumbs={[{ label: 'Legal notice' }]} intro="Please read this before using the website.">
+  <LegalDocument sections={legalNotice} />
+</PageLayout>

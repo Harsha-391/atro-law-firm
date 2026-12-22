@@ -6,8 +6,8 @@ const cards = [
 ---
 
 <section class="bg-ink text-white">
-  <div class="relative mx-auto max-w-[1440px] px-6 py-16 lg:pt-20 lg:pr-[var(--gutter)] lg:pb-[52px] lg:pl-[var(--gutter-lg)]">
-    <span aria-hidden="true" class="absolute top-20 left-[calc(var(--gutter-lg)-32px)] hidden h-[432px] w-1 bg-page lg:block"></span>
+  <div class="relative mx-auto max-w-[1440px] px-6 py-16 lg:py-20 lg:pr-[var(--gutter)] lg:pl-[var(--gutter-lg)]">
+    <span aria-hidden="true" data-line="y" class="absolute inset-y-20 left-[calc(var(--gutter-lg)-32px)] hidden w-1 bg-page lg:block"></span>
 
     <div class="flex flex-col gap-6 lg:grid lg:grid-cols-[784fr_80fr_400fr] lg:gap-0">
       <h2 data-reveal="lines" class="font-serif text-h2-xl font-light">Your product moves fast.<br />Regulation still applies.</h2>
@@ -17,14 +17,16 @@ const cards = [
       </p>
     </div>
 
-    <hr class="mt-12 border-page lg:mt-[104px]" />
+    <hr data-line="x" class="mt-12 border-page lg:mt-16" />
 
-    <div class="mt-12 grid gap-6 lg:mt-[47px] lg:grid-cols-[608fr_80fr_576fr] lg:items-start lg:gap-0">
+    <p data-reveal="fade" class="mt-8 text-body font-medium text-page uppercase">Where we step in</p>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
       {
-        cards.map((c, i) => (
-          <article data-reveal="fade" class:list={['rounded-3xl bg-white px-8 py-6 text-ink', i === 1 && 'lg:col-start-3']}>
+        cards.map((c) => (
+          <article data-reveal="fade-in" class="rounded-3xl border-t-4 border-accent bg-white px-8 py-6 text-ink">
             <h3 class="font-serif text-title font-light text-accent">{c.title}</h3>
-            <p class="mt-8 text-body-lg">{c.scope}</p>
+            <p class="mt-6 text-body-lg">{c.scope}</p>
           </article>
         ))
       }

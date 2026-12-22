@@ -1,0 +1,56 @@
+---
+import { networkPoints } from '../content/firm';
+import ArrowIcon from '../components/ui/ArrowIcon.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Credibility from '../components/sections/Credibility.astro';
+import Commitments from '../components/sections/Commitments.astro';
+import Process from '../components/sections/Process.astro';
+import EngagementModels from '../components/sections/EngagementModels.astro';
+import TrailFrame from '../components/ui/TrailFrame.astro';
+import SpineSegment from '../components/ui/SpineSegment.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { routes } from '../lib/site';
+---
+
+<PageLayout
+  title="The firm"
+  crumbs={[{ label: 'The firm' }]}
+  intro="At VS Legal Associates LLP, we provide pragmatic, principled and effective legal solutions for individuals, businesses and institutions."
+>
+  <Credibility />
+
+  <TrailFrame class="lg:pb-20">
+    <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:pl-[var(--gutter-lg)]">Part of the<br />DPDP Act.</h2>
+    <div data-reveal="fade" class="mt-10 max-w-[640px] space-y-6 text-body-lg lg:mt-0 lg:pr-[var(--gutter)] lg:pl-8">
+      <p>
+        Our founding partner contributed to the drafting of India’s Digital Personal Data Protection Act, 2023. We advise on the law from the
+        inside, and pair that with practical audit and incident-response capability.
+      </p>
+      <p>
+        For over 18 years we have worked where technology, finance and law meet. A national network of more than 650 advocates covers every
+        Indian High Court and the Supreme Court, and we have collaborated on more than 9,300 cybercrime cases. We have also advised on the
+        development of the Ministry of Home Affairs I4C portal.
+      </p>
+      <p class="flex flex-wrap gap-x-8 gap-y-2">
+        <a href={routes.people} class="eyebrow underline-offset-4 hover:underline">Your lawyer<ArrowIcon /></a>
+        <a href={routes.expertise} class="eyebrow underline-offset-4 hover:underline">Our expertise<ArrowIcon /></a>
+      </p>
+    </div>
+  </TrailFrame>
+
+  <SpineSegment>
+    <Commitments />
+  </SpineSegment>
+  <Process trail />
+  <SpineSegment>
+    <EngagementModels />
+  </SpineSegment>
+  <TrailFrame trail={false} class="lg:pb-24">
+    <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:pl-[var(--gutter-lg)]">Reach that works<br />on the ground.</h2>
+    <ul class="mt-10 list-disc space-y-4 pl-5 text-body-lg marker:text-accent lg:mt-2 lg:max-w-[640px] lg:pr-[var(--gutter)] lg:pl-12">
+      {networkPoints.map((point) => <li data-reveal="fade">{point}</li>)}
+    </ul>
+  </TrailFrame>
+
+  <CtaBand message="Tell us what’s wrong. We’ll tell you what’s possible." />
+</PageLayout>

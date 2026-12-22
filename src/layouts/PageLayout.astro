@@ -1,0 +1,49 @@
+---
+// Shell for every inner page: header, breadcrumb + title block, page content, footer, inquiry dialog.
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import InquiryDialog from '../components/ui/InquiryDialog.astro';
+import { routes } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Trail after "Home"; the last item is the current page. */
+  crumbs: { label: string; href?: string }[];
+  heading?: string;
+  intro?: string;
+}
+
+const { title, description, crumbs, heading = title, intro } = Astro.props;
+const trail = [{ label: 'Home', href: routes.home }, ...crumbs];
+---
+
+<BaseLayout title={`${title} | VS Legal Associates LLP`} description={description ?? intro}>
+  <Header />
+  <main id="main" class="relative">
+    <!-- Page spine: draws down the left margin as you scroll, echoing the homepage hairlines. -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 mx-auto max-w-[1440px]">
+      <span data-line="y" class="absolute inset-y-0 left-[calc(var(--gutter-lg)-32px)] hidden w-px bg-ink lg:block"></span>
+    </div>
+    <header class="frame pt-32 lg:pt-44">
+      <nav aria-label="Breadcrumb" class="text-micro font-medium tracking-[1px] text-ink/70 uppercase">
+        <ol class="flex flex-wrap gap-x-2">
+          {
+            trail.map((c, i) => (
+              <li aria-current={i === trail.length - 1 ? 'page' : undefined} class:list={[i === trail.length - 1 && 'text-ink']}>
+                {c.href && i < trail.length - 1 ? <a href={c.href} class="underline-offset-4 hover:underline">{c.label}</a> : c.label}
+                {i < trail.length - 1 && <span aria-hidden="true"> /</span>}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <h1 data-reveal="lines" class="mt-8 max-w-[960px] font-serif text-h2-xl font-light">{heading}</h1>
+      {intro && <p data-reveal="fade" class="mt-8 max-w-[760px] text-body-lg lg:text-lead">{intro}</p>}
+    </header>
+    <slot />
+  </main>
+  <Footer />
+  <InquiryDialog />
+</BaseLayout>

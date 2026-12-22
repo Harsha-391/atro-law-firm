@@ -1,0 +1,31 @@
+---
+import TrailFrame from '../ui/TrailFrame.astro';
+// "Our approach": same visual pattern as the homepage Process section.
+interface Props {
+  steps: { title: string; detail: string }[];
+}
+const { steps } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<TrailFrame class="lg:pb-[71px]">
+  <h2 data-reveal="lines" class="font-serif text-h2 font-light lg:pl-[var(--gutter-lg)]">Our<br />approach.</h2>
+
+  <div class="mt-10 lg:mt-0 lg:pr-[var(--gutter)] lg:pl-8">
+    <ol data-steps class="border-b border-ink">
+      {
+        steps.map((s, i) => (
+          <li data-step class="row-hover grid grid-cols-[64px_1fr] border-t border-ink px-6 pt-[15px] pb-5 lg:grid-cols-[96fr_624fr]">
+            <span class="mt-2 text-body font-medium text-accent">
+              {pad(i + 1)} / {pad(steps.length)}
+            </span>
+            <div>
+              <h3 class="font-serif text-[28px] leading-8 font-light">{s.title}</h3>
+              <p class="mt-4 text-body-lg">{s.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</TrailFrame>

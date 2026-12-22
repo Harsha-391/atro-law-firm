@@ -10,9 +10,9 @@ const practices = (await getCollection('practiceAreas')).sort((a, b) => a.data.i
   id="inquiry"
   aria-labelledby="inquiry-title"
   data-lenis-prevent
-  class="m-auto max-h-[calc(100dvh-32px)] w-[min(560px,calc(100%-32px))] overflow-y-auto rounded-3xl bg-page p-0 text-ink backdrop:bg-[rgb(67_19_0/0.4)] backdrop:backdrop-blur-[25px]"
+  class="m-auto w-[min(560px,calc(100%-32px))] overflow-hidden rounded-3xl bg-page p-0 text-ink backdrop:bg-[rgb(67_19_0/0.4)] backdrop:backdrop-blur-[25px]"
 >
-  <div class="relative p-6 sm:p-8">
+  <div class="inquiry-scroll relative max-h-[calc(100dvh-32px)] overflow-y-auto p-6 sm:p-8">
     <div class="flex items-start justify-between gap-6">
       <h2 id="inquiry-title" class="font-serif text-title font-light">Tell us what happened</h2>
       <button type="button" data-close-inquiry class="cursor-pointer text-body underline-offset-4 hover:underline">

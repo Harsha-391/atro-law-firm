@@ -1,0 +1,17 @@
+---
+import { engagementModels } from '../../content/firm';
+---
+
+<section class="frame py-16 lg:py-20">
+  <h2 data-reveal="lines" class="font-serif text-h2 font-light">Three ways<br />to work with us.</h2>
+  <ul class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-3 lg:gap-0">
+    {
+      engagementModels.map((m, i) => (
+        <li data-reveal="fade-in" class:list={['border-t border-ink pt-6 lg:pr-10', i > 0 && 'lg:border-l lg:pl-10']}>
+          <h3 class="label">{m.name}</h3>
+          <p class="mt-6 text-body-lg">{m.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
