@@ -1,6 +1,6 @@
-// Placeholder details from Figma (.example domain). Replace with the firm's real contact details.
+// The firm's contact details, used by the footer, the Contact page and the homepage.
 export const contact = {
-  email: 'hello@vslegal.example',
-  phone: '+91 11 4000 0184',
-  phoneHref: '+911140000184',
+  email: 'Vrd@vslegalassociate.in',
+  phone: '+91 99606 54545',
+  phoneHref: '+919960654545',
 };

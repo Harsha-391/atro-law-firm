@@ -3,9 +3,15 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  // Production domain: used for canonical URLs.
+  site: 'https://vslegalassociate.in',
+  // Matches the canonical tags and sitemap: no trailing slash.
+  trailingSlash: 'never',
+
   // Listen on all interfaces so the dev/preview server is reachable on the local network.
   server: { host: true },
 
@@ -13,7 +19,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [react()],
+  integrations: [react(), sitemap()],
 
   // One taxonomy: the old Services index now lives inside Expertise.
   redirects: { '/services': '/expertise' },

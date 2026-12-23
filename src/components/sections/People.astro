@@ -19,7 +19,7 @@ const founder = (await getEntry('people', 'varad-kanade'))!.data;
           alt={founder.photoAlt ?? ''}
           widths={[608, 664]}
           sizes="(min-width: 1024px) 42vw, 100vw"
-          class="aspect-[608/400] w-full object-cover"
+          class="h-auto w-full lg:ml-[var(--gutter-lg)] lg:w-[400px] lg:max-w-[calc(100%-var(--gutter-lg)-32px)]"
         />
       )
     }
